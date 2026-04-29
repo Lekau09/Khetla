@@ -1,0 +1,310 @@
+/* ── Feature Phone Simulator ── */
+
+.simulator-layout {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+/* Phone Shell */
+.phone-shell {
+  width: 300px;
+  background: #1C1C1E;
+  border-radius: 36px;
+  padding: 10px;
+  box-shadow: 0 30px 60px rgba(0,0,0,0.3), 0 0 0 1px rgba(255,255,255,0.08);
+  margin: 0 auto;
+  position: relative;
+}
+
+/* Notch */
+.phone-shell::before {
+  content: '';
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 8px;
+  background: #333;
+  border-radius: 4px;
+  z-index: 1;
+}
+
+.phone-inner {
+  background: #0a0e14;
+  border-radius: 28px;
+  overflow: hidden;
+  height: 560px;
+  display: flex;
+  flex-direction: column;
+}
+
+.phone-statusbar {
+  background: #0a0e14;
+  color: rgba(255,255,255,0.65);
+  font-size: 10px;
+  padding: 14px 16px 6px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  flex-shrink: 0;
+}
+
+.phone-carrier { font-weight: 500; }
+.phone-icons { display: flex; gap: 4px; font-size: 11px; }
+
+.phone-tabs {
+  display: flex;
+  background: #111720;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  flex-shrink: 0;
+}
+
+.phone-tab {
+  flex: 1;
+  padding: 8px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: rgba(255,255,255,0.4);
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: color 0.15s, background 0.15s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  font-family: var(--font-body);
+  letter-spacing: 0.03em;
+}
+
+.phone-tab .ti { font-size: 14px; }
+.phone-tab.active { color: #60A5FA; border-bottom-color: #3B82F6; background: rgba(59,130,246,0.06); }
+
+.phone-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* SMS View */
+.sms-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: #0d1117;
+}
+.sms-messages::-webkit-scrollbar { width: 3px; }
+.sms-messages::-webkit-scrollbar-track { background: transparent; }
+.sms-messages::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 2px; }
+
+.sms-bubble {
+  max-width: 80%;
+  padding: 8px 12px;
+  border-radius: 14px;
+  font-size: 12px;
+  line-height: 1.5;
+  font-family: var(--font-mono);
+}
+
+.sms-bubble.out {
+  background: #2563EB;
+  color: white;
+  border-bottom-right-radius: 4px;
+  align-self: flex-end;
+}
+
+.sms-bubble.in {
+  background: #1F2937;
+  color: #D1D5DB;
+  border-bottom-left-radius: 4px;
+  align-self: flex-start;
+}
+
+.sms-bubble.error {
+  background: rgba(220,38,38,0.2);
+  border: 1px solid rgba(220,38,38,0.3);
+  color: #FCA5A5;
+  align-self: flex-start;
+}
+
+.sms-bubble.system {
+  background: rgba(255,255,255,0.05);
+  color: rgba(255,255,255,0.4);
+  font-size: 10.5px;
+  align-self: center;
+  border-radius: 8px;
+  font-family: var(--font-body);
+}
+
+.bubble-time { font-size: 9.5px; opacity: 0.5; margin-top: 4px; }
+
+.sms-input-row {
+  display: flex;
+  gap: 6px;
+  padding: 8px 10px;
+  background: #111720;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  flex-shrink: 0;
+}
+
+.sms-input {
+  flex: 1;
+  background: #1E293B;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 20px;
+  color: #E2E8F0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  padding: 7px 12px;
+  outline: none;
+  transition: border-color 0.15s;
+}
+.sms-input:focus { border-color: #3B82F6; }
+.sms-input::placeholder { color: rgba(255,255,255,0.3); }
+
+.sms-send-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #2563EB;
+  border: none;
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s, transform 0.1s;
+  flex-shrink: 0;
+}
+.sms-send-btn:hover { background: #1D4ED8; transform: scale(1.05); }
+.sms-send-btn:active { transform: scale(0.95); }
+
+/* USSD View */
+.ussd-screen {
+  flex: 1;
+  background: #0a0e14;
+  padding: 14px 12px;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.ussd-header {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: #F59E0B;
+  font-weight: 600;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border-bottom: 1px solid rgba(245,158,11,0.2);
+  padding-bottom: 8px;
+}
+
+.ussd-body {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: #A3BFFA;
+  line-height: 1.9;
+  white-space: pre-wrap;
+  flex: 1;
+}
+
+.ussd-highlight { color: #34D399; font-weight: 600; }
+.ussd-muted { color: rgba(255,255,255,0.3); }
+
+.ussd-dial-row {
+  padding: 6px 10px;
+  background: #111720;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.ussd-input {
+  flex: 1;
+  background: #1E293B;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 6px;
+  color: #E2E8F0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  padding: 5px 10px;
+  outline: none;
+  height: 30px;
+}
+.ussd-input:focus { border-color: #3B82F6; }
+.ussd-input::placeholder { color: rgba(255,255,255,0.25); }
+
+.ussd-dial-btn {
+  padding: 5px 12px;
+  height: 30px;
+  border-radius: 6px;
+  background: #374151;
+  border: none;
+  color: #E2E8F0;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: var(--font-body);
+  transition: background 0.12s;
+  white-space: nowrap;
+}
+.ussd-dial-btn:hover { background: #4B5563; }
+.ussd-dial-btn.primary { background: #2563EB; color: white; }
+.ussd-dial-btn.primary:hover { background: #1D4ED8; }
+
+/* Command guide */
+.grammar-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  box-shadow: var(--shadow-sm);
+  margin-top: 14px;
+}
+
+.grammar-card h3 { font-size: 13px; font-weight: 600; color: var(--text-primary); margin-bottom: 12px; display: flex; align-items: center; gap: 7px; }
+.grammar-card h3 .ti { color: var(--primary); }
+
+.grammar-row { margin-bottom: 10px; }
+.grammar-cmd {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--primary);
+  background: var(--primary-light);
+  padding: 3px 8px;
+  border-radius: 4px;
+  display: inline-block;
+  margin-bottom: 3px;
+}
+.grammar-desc { font-size: 12px; color: var(--text-tertiary); }
+
+.quick-fill-btn {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 5px 8px;
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.12s;
+}
+.quick-fill-btn:hover { background: var(--primary-light); border-color: var(--primary-border); color: var(--primary); }

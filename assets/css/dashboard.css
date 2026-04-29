@@ -1,0 +1,161 @@
+/* ── Dashboard-specific styles ── */
+
+/* Dashboard grid */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 16px;
+  align-items: start;
+}
+
+/* Sidebar panel */
+.sidebar-panel { display: flex; flex-direction: column; gap: 16px; }
+
+/* Chart wrapper */
+.chart-card {}
+.chart-wrap { position: relative; }
+
+/* Bullwhip Panel */
+.bullwhip-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.bullwhip-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.bullwhip-icon-wrap {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius);
+  background: var(--primary-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary);
+  font-size: 18px;
+}
+
+.bullwhip-title    { font-size: 14px; font-weight: 600; color: var(--text-primary); }
+.bullwhip-subtitle { font-size: 11px; color: var(--text-muted); margin-top: 1px; font-family: var(--font-mono); }
+
+.bullwhip-body { padding: 20px; }
+
+/* Gauge SVG */
+.gauge-svg { width: 170px; height: auto; margin: 0 auto 16px; display: block; }
+.gauge-track {
+  fill: none;
+  stroke: var(--surface-4);
+  stroke-width: 14;
+  stroke-linecap: round;
+}
+.gauge-fill {
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 14;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 1.2s cubic-bezier(0.4,0,0.2,1), stroke 0.5s ease;
+}
+.gauge-fill.healthy  { stroke: var(--success); }
+.gauge-fill.caution  { stroke: var(--warning); }
+.gauge-fill.critical { stroke: var(--danger); }
+
+.gauge-value-label {
+  font-family: var(--font-mono);
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  text-align: center;
+  line-height: 1;
+}
+
+.gauge-status-label {
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+  margin-top: 6px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.gauge-explanation {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--text-tertiary);
+  margin-top: 14px;
+}
+
+/* Alert item list */
+.alert-list { display: flex; flex-direction: column; gap: 2px; }
+
+.alert-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  transition: background var(--t-fast);
+  cursor: default;
+}
+
+.alert-item:hover { background: var(--surface-2); }
+
+.alert-item-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.alert-item-icon.danger  { background: var(--danger-light);  color: var(--danger); }
+.alert-item-icon.warning { background: var(--warning-light); color: var(--warning); }
+.alert-item-icon.info    { background: var(--info-light);    color: var(--info); }
+.alert-item-icon.success { background: var(--success-light); color: var(--success); }
+.alert-item-icon.accent  { background: var(--accent-light);  color: var(--accent); }
+
+.alert-item .text { flex: 1; min-width: 0; }
+.alert-item .text .title { font-size: 12.5px; font-weight: 600; color: var(--text-primary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.alert-item .text .desc  { font-size: 11.5px; color: var(--text-tertiary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-top: 1px; }
+.alert-item .time { font-size: 11px; color: var(--text-muted); flex-shrink: 0; margin-top: 2px; }
+
+/* Stock strip */
+.stock-strip { display: flex; flex-direction: column; gap: 10px; }
+
+.stock-row { display: grid; grid-template-columns: 1fr 80px 56px; gap: 8px; align-items: center; }
+
+.stock-row-name {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.stock-row-qty {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  text-align: right;
+}
+
+/* Chart legend */
+.chart-legend { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+.chart-legend-dot { width: 8px; height: 8px; border-radius: 2px; }
+.chart-legend-item { font-size: 12px; color: var(--text-tertiary); display: flex; align-items: center; gap: 5px; }

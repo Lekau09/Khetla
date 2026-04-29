@@ -1,0 +1,38 @@
+{
+  "name": "Khetla Supply Chain",
+  "short_name": "Khetla",
+  "description": "Supply Chain Visibility Platform for Lesotho SMEs",
+  "start_url": "/khetla/index.php",
+  "scope": "/khetla/",
+  "display": "standalone",
+  "background_color": "#F1F5F9",
+  "theme_color": "#2563EB",
+  "orientation": "portrait-primary",
+  "lang": "en",
+  "categories": ["business", "productivity"],
+  "icons": [
+    {
+      "src": "/khetla/assets/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "screenshots": [],
+  "shortcuts": [
+    {
+      "name": "New Sale",
+      "short_name": "Sale",
+      "description": "Record a new sale",
+      "url": "/khetla/sales/index.php",
+      "icons": [{"src": "/khetla/assets/icons/icon.svg", "sizes": "any"}]
+    },
+    {
+      "name": "Inventory",
+      "short_name": "Stock",
+      "description": "View inventory levels",
+      "url": "/khetla/inventory/index.php",
+      "icons": [{"src": "/khetla/assets/icons/icon.svg", "sizes": "any"}]
+    }
+  ]
+}
