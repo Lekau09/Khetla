@@ -5,6 +5,12 @@ require_once __DIR__ . '/includes/functions.php';
 require_once __DIR__ . '/includes/lang.php';
 require_once __DIR__ . '/includes/layout.php';
 
+// Redirect suppliers to their portal
+if (is_logged_in() && current_user()['role'] === 'supplier') {
+    header('Location: /khetla/supplier/dashboard.php');
+    exit;
+}
+
 $user     = auth_required(['owner','assistant','admin']);
 $tenantId = current_tenant();
 

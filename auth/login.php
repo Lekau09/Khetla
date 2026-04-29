@@ -21,10 +21,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!$email || !$password) {
         $error = 'Please enter your email address and password.';
     } elseif (auth_login($email, $password)) {
-        // Redirect to originally requested URL if available
-        $intended = $_SESSION['intended'] ?? '/khetla/index.php';
+        // Redirect based on user role
+        $intended = $_SESSION['intended'] ?? null;
         unset($_SESSION['intended']);
-        header('Location: ' . $intended);
+        
+        // Route to role-specific dashboard
+        if ($_SESSION['user']['role'] === 'supplier') {
+            $redirectUrl = $intended ?? '/khetla/supplier/dashboard.php';
+        } else {
+            $redirectUrl = $intended ?? '/khetla/index.php';
+        }
+        
+        header('Location: ' . $redirectUrl);
         exit;
     } else {
         $error = 'Incorrect email or password. Please try again.';
